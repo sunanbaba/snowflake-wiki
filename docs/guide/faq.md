@@ -1,6 +1,6 @@
 ---
 title: 常见报错与问题排查（FAQ）
-order: 5
+order: 7
 ---
 
 遇到报错别慌，先对照下面两张排查清单自查，90% 的问题 1 分钟就能解决。
@@ -11,7 +11,7 @@ order: 5
 | :--- | :--- | :--- |
 | **`401 Unauthorized` / 鉴权失败** | API Key 填错、复制时带了空格，或密钥已被删除/禁用 | 回到站内「API 密钥」（`https://api.209422.xyz/keys`）确认密钥处于启用状态，重新点击「复制」并粘贴（检查首尾无空格） |
 | **`403 Forbidden` / 无权限** | 账户被限权、当前密钥分组无权调用该模型，或触发了风控 | 检查站内账号状态与密钥所属分组是否为 `default`；如无违规请带账号信息联系管理员 |
-| **`404 Not Found` / `Model not found`** | ① 接口地址多写/少写了 `/v1`，或误填了 `/chat/completions`<br>② 模型名称大小写、斜杠或 `:free` 后缀写错 | ① 核对 Base URL 是否为 `https://api.209422.xyz/v1`<br>② 去「模型广场」（`https://api.209422.xyz/pricing`）重新复制完整 Model ID |
+| **`404 Not Found` / `Model not found`** | ① 接口地址多写/少写了 `/v1`，或误填了 `/chat/completions`<br>② 模型名称大小写、斜杠或 `:free` 后缀写错 | ① 核对 Base URL（WorkBuddy / Magpie / Codex 填 `https://api.209422.xyz/v1`，CC Switch 的 Claude Code 页通常填 `https://api.209422.xyz`）<br>② 去「模型广场」（`https://api.209422.xyz/pricing`）重新复制完整 Model ID |
 | **`429 Too Many Requests` / 请求过于频繁** | 短时间发送太快触发限流，或上游公益渠道当前排队人太多 | 等待几十秒再试；如果急用，可以先切换另一个空闲模型（如 `balanced` 或 `fast`） |
 | **`500 / 502 / 503` / 渠道不可用** | 上游大模型官方或公益线路临时波动/维护 | 查看控制台概览页（`https://api.209422.xyz/dashboard/overview`）的公告与状态，稍等几分钟或换其他模型使用 |
 | **提示「余额不足 / Quota exceeded」** | 站内余额用完，或创建密钥时单独设置了额度上限且已用尽 | ① 去「个人资料」（`https://api.209422.xyz/profile`）每日签到领额度<br>② 检查密钥是否误设了小额上限，建议改为「无限额度」 |
@@ -26,7 +26,18 @@ order: 5
 
 这通常是因为你选用的模型不支持或不太兼容 **工具调用（Function Calling / Tool Use）**。请在 WorkBuddy 的模型设置中确认勾选了工具调用能力，或者改用 `smart`、`balanced`、`deepseek/deepseek-v4.1-flash:free`、`z-ai/glm-5.3:free` 等支持工具调用的主流模型。
 
-### Q3：为什么只聊了十几句，额度掉得比想象中快？
+### Q3：用 CC Switch 配好了，但打开终端里的 Claude Code / Codex 还是没生效或报 404？
+
+重点检查 3 件事：
+1. 在 CC Switch 卡片上确认已经点击了 **「启用（Enable）」**，并且**重新打开了终端窗口**；
+2. 检查 Base URL：Claude Code 标签页一般填 `https://api.209422.xyz`（不加 `/v1`），Codex / OpenCode 标签页填 `https://api.209422.xyz/v1`；
+3. 检查模型映射里的名字是否都存在于雪花公益站 [模型广场](https://api.209422.xyz/pricing) 中（如 `smart`、`fast`、`deepseek/deepseek-v4.1-flash:free`）。
+
+### Q4：用 Magpie 绑定好 Agent 之后突然报 `Connection refused` 或连不上？
+
+Magpie 是通过本机网关（默认 `127.0.0.1:3425`）转发请求的。请检查 **Magpie 客户端是否仍在后台运行**（不要彻底退出，最小化到托盘即可）；重新启动 Magpie 后再试一次，如需查看具体报错原因可在终端运行 `magpie tui`。
+
+### Q5：为什么只聊了十几句，额度掉得比想象中快？
 
 大模型的计费机制是每次发新消息时，都会把**当前窗口里的全部历史聊天记录**一起重新发给模型看（所以上下文越长，单次消耗越大）。
 
@@ -36,14 +47,14 @@ order: 5
 - 可以在站内「个人资料」（`https://api.209422.xyz/profile`）开启 **「余额不足提醒」**，避免用完忘记签到。
 :::
 
-### Q4：创建密钥时忘了复制 API Key，或者不小心泄露了怎么办？
+### Q6：创建密钥时忘了复制 API Key，或者不小心泄露了怎么办？
 
 可以回站内「API 密钥」（`https://api.209422.xyz/keys`）查看或复制；如果怀疑已经泄露（例如截图发群里了），请立刻点击该密钥右侧的**「删除」**，再重新生成一个新密钥替换掉软件里的旧 Key。
 
-### Q5：都排查完了还是连不上，怎么反馈排查最快？
+### Q7：都排查完了还是连不上，怎么反馈排查最快？
 
 向站长或管理员反馈问题时，请顺手附上以下 3 项信息：
 
 1. 完整报错截图（⚠️ **务必给你的 `sk-` API Key 打码！**）
-2. 你使用的软件（如 WorkBuddy）和所选的模型名称
+2. 你使用的软件（WorkBuddy / CC Switch / Magpie）和所选的模型名称
 3. 问题发生的大概时间

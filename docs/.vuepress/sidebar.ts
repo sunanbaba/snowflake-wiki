@@ -12,10 +12,18 @@ export default sidebar({
       ],
     },
     {
-      text: "软件对接与排错",
+      text: "软件对接",
       collapsible: false,
       children: [
         "workbuddy.md",
+        "cc-switch.md",
+        "magpie.md",
+      ],
+    },
+    {
+      text: "排错与帮助",
+      collapsible: false,
+      children: [
         "faq.md",
       ],
     },

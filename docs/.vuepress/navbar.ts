@@ -14,8 +14,13 @@ export default navbar([
     link: "/guide/rules.html",
   },
   {
-    text: "WorkBuddy 配置",
-    link: "/guide/workbuddy.html",
+    text: "软件对接",
+    prefix: "/guide/",
+    children: [
+      { text: "WorkBuddy（日常办公主力）", link: "workbuddy.html" },
+      { text: "CC Switch（编程工具一键切换）", link: "cc-switch.html" },
+      { text: "Magpie（本地多 Agent 网关）", link: "magpie.html" },
+    ],
   },
   {
     text: "报错排查",

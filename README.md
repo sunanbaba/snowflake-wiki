@@ -2,6 +2,8 @@
 
 雪花公益站（`https://api.209422.xyz`）的新手保姆级文档站，采用与 `trss.me` 同款的 **VuePress 2 + VuePress Theme Hope** 搭建，支持中文全文搜索、暗黑模式与 GitHub Actions 自动部署到 Cloudflare Pages。
 
+- **线上访问地址**：https://snowflake-wiki.pages.dev/
+
 ## 目录结构
 
 ```text
@@ -22,7 +24,9 @@
       ├─ README.md                                # 30 秒看懂雪花公益站
       ├─ rules.md                                 # 站内规则与账号说明
       ├─ get-key.md                               # 创建 API 密钥与获取三要素
-      ├─ workbuddy.md                             # WorkBuddy 保姆级教程 + 通用填法
+      ├─ workbuddy.md                             # WorkBuddy 配置教程 + 通用填法
+      ├─ cc-switch.md                             # CC Switch 配置教程
+      ├─ magpie.md                                # Magpie 配置教程
       └─ faq.md                                   # 常见报错与问题排查
 ```
 
@@ -38,5 +42,5 @@ npm run docs:build  # 构建静态产物至 docs/.vuepress/dist
 
 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中配置以下 2 个 Secret 后，每次推送到 `main` 分支都会自动构建并发布到 `https://snowflake-wiki.pages.dev`：
 
-- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 控制台左侧/右侧栏的 Account ID
+- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 控制台账户 ID
 - `CLOUDFLARE_API_TOKEN`：拥有 `Account → Cloudflare Pages → Edit` 权限的 API Token
