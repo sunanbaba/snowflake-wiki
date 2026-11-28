@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)" stroke="#bae6fd" stroke-width="2" />
+  <g stroke="url(#snowGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="64" y1="22" x2="64" y2="106" />
+    <line x1="27.6" y1="43" x2="100.4" y2="85" />
+    <line x1="100.4" y1="43" x2="27.6" y2="85" />
+    <!-- top branch -->
+    <polyline points="54,32 64,42 74,32" />
+    <!-- bottom branch -->
+    <polyline points="54,96 64,86 74,96" />
+    <!-- top-left branch -->
+    <polyline points="32,57 45,53 41,40" />
+    <!-- bottom-right branch -->
+    <polyline points="96,71 83,75 87,88" />
+    <!-- top-right branch -->
+    <polyline points="87,40 83,53 96,57" />
+    <!-- bottom-left branch -->
+    <polyline points="41,88 45,75 32,71" />
+  </g>
+  <circle cx="64" cy="64" r="9" fill="#ffffff" stroke="url(#snowGrad)" stroke-width="4.5" />
+</svg>
